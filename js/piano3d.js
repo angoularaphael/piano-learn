@@ -231,6 +231,7 @@ export class Piano3D {
     this.view = opts.view ?? 'front';
     this.floorY = opts.floorY ?? -6;
     this.focusRange = opts.focus ?? null;
+    this.watching = null;
     this.shadows = !lowPower();
 
     this.keys = new Map();
@@ -943,6 +944,14 @@ export class Piano3D {
     this.resize(instant);
   }
 
+  // L'eleve regarde le prof jouer (null = c'est fini, ou c'est a lui). Sur telephone, la camera cadre ce que
+  // le prof va jouer, avec de l'air autour : pendant ce temps personne ne touche l'ecran, les touches n'ont
+  // pas besoin d'etre larges comme un doigt (avant : 9 touches au milieu du clavier, la main gauche hors champ)
+  watch(low, high = low) {
+    this.watching = low == null ? null : [low, high];
+    this.#frame();
+  }
+
   onFrame(fn) {
     this.frameHooks.add(fn);
     return () => this.frameHooks.delete(fn);
@@ -951,6 +960,14 @@ export class Piano3D {
   // Largeur et centre (en unites du piano) de la zone a cadrer
   #span() {
     const narrow = this.container.clientWidth < 700;
+    if (this.watching && narrow && this.view !== 'highway') {
+      const a = this.keyX(Math.max(this.watching[0], this.low));
+      const b = this.keyX(Math.min(this.watching[1], this.high));
+      const span = Math.abs(b - a) + 1;
+      // Une main : 14 a 15 touches. Deux mains ecartees : 16 (au-dela, la tete du prof entre dans le cadre ;
+      // les morceaux plus larges, la lecon les suit pas a pas)
+      return { width: Math.min(Math.max(span + 6, 14), span > 10 ? 16 : 15), center: (a + b) / 2 };
+    }
     const touch = window.matchMedia('(pointer: coarse)').matches;
     let [lo, hi] = this.focusRange || [this.low, this.high];
     lo = Math.max(lo, this.low);
@@ -977,7 +994,13 @@ export class Piano3D {
     const cam = this.camera;
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
+    this.#frame(instant);
+  }
+
+  // Cadre la camera sans toucher a la taille de l'image : suivre les mains du prof ne realloue rien
+  #frame(instant = false) {
     if (!this.autoCamera) return;
+    const cam = this.camera;
     const vfov = THREE.MathUtils.degToRad(cam.fov);
     const hfov = 2 * Math.atan(Math.tan(vfov / 2) * cam.aspect);
     const { width, center } = this.#span();
@@ -998,7 +1021,11 @@ export class Piano3D {
       // clavier masquait la moitie de l'image quand il jouait : d'ici elle reste hors du cadre, meme la sienne).
       // Jamais plus d'une trentaine de touches : pour cadrer les 88 du piano a queue, la camera reculait
       // jusque derriere sa tete.
-      hands: { dir: [0.5, 0.9, 0.12], target: [center - 0.8, 1.2, 3.2], d: fit(Math.min(width, 30) + 3) * 1.12 },
+      // Sur telephone, quand le prof montre : le cadre est etroit et haut, la camera s'eloigne pour voir
+      // une quinzaine de touches ; un peu plus a droite et vers le fond, sa tete reste hors champ (mesure)
+      hands: this.watching && this.container.clientWidth < 700
+        ? { dir: [0.72, 0.78, 0.08], target: [center - 0.8, 1.2, 2.0], d: fit(width + 3) * 1.12 }
+        : { dir: [0.5, 0.9, 0.12], target: [center - 0.8, 1.2, 3.2], d: fit(Math.min(width, 30) + 3) * 1.12 },
       // Les notes arrivent du fond : le clavier en bas, la piste qui monte vers l'horizon
       highway: { dir: [0, 1.1, 1], target: [center, 0, -6.5], d: Math.max(22, fit(width + 4) * 1.3) },
       grand: { dir: [-0.7, 0.55, 0.95], target: [0, -9, -grandDepth * 0.38], d: Math.max(fit(width + 16), grandDepth * 1.55) },

@@ -251,14 +251,27 @@ export function renderLesson(app, id) {
     watchBtn.dataset.playing = '1';
     watchBtn.textContent = t('Arrêter');
     say(lecon.texte);
-    // La camera descend du visage du prof vers ses mains
+    // La camera descend du visage du prof vers ses mains, cadree sur ce qu'il va jouer. Un passage plus
+    // large qu'un ecran de telephone (tous les do, les deux mains ecartees) : elle suit ses mains, pas a pas
+    const range = (ms) => [Math.min(...ms), Math.max(...ms)];
+    const played = steps.flatMap((s) => s.notes.map((n) => n.midi));
+    const [lo, hi] = played.length ? range(played) : [60, 60];
+    const wide = Math.abs(piano.keyX(hi) - piano.keyX(lo)) + 1 > 15;
+    const follow = (i) => { const ns = steps[i]?.notes.map((n) => n.midi); if (ns?.length) piano.watch(...range(ns)); };
+    if (wide) follow(0);
+    else piano.watch(lo, hi);
     setView('hands');
     const done = await teacher.playScore(steps, {
       tempo: (lecon.tempo || 80) * (getSettings().vitesse || 1),
       total: score.total,
-      onStep: (i) => chips.forEach((c, k) => { c.classList.toggle('on', k === i); c.classList.toggle('past', k < i); }),
+      onStep: (i) => {
+        chips.forEach((c, k) => { c.classList.toggle('on', k === i); c.classList.toggle('past', k < i); });
+        if (wide) follow(i);
+      },
     });
     if (!alive) return;
+    // Le passage suivi pas a pas est fini : la camera revient au milieu, la ou ses mains se reposent
+    if (wide) piano.watch(lo, hi);
     clearChips();
     if (done) { teacher.nod(); say(t('À toi maintenant. Appuie sur « À toi de jouer » quand tu veux.')); }
     delete watchBtn.dataset.playing;
@@ -387,6 +400,7 @@ export function renderLesson(app, id) {
   goBtn.addEventListener('click', async () => {
     if (mode === 'play') { stopPlay(); say(t('On reprend quand tu veux.'), { voice: false }); return; }
     teacher?.stop();
+    piano.watch(null); // a l'eleve : les touches reprennent la largeur d'un doigt
     delete watchBtn.dataset.playing;
     watchBtn.textContent = teacher ? tp('Revoir le prof') : tp('Regarder le prof');
     result.hidden = true;
