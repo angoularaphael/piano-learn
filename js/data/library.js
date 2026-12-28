@@ -3,6 +3,8 @@
 // - BASE : les morceaux du palier 1, toujours disponibles ;
 // - morceaux.js : les versions piano de l'equipe (format [midi, temps]) et les liens vers les lecons.
 import { MORCEAUX } from './morceaux.js';
+// Les morceaux originaux dans le style d'un artiste (deja traduits)
+import { MORCEAUX_STYLE } from './artistes.js';
 import { lang } from '../i18n.js';
 
 const EN = lang() === 'en';
@@ -59,6 +61,8 @@ for (const m of MORCEAUX) {
     songs.push({ ...entry, niveau: 1, lecon: m.lecon });
   }
 }
+
+MORCEAUX_STYLE.forEach((s) => { if (!has(s)) songs.push(s); });
 
 songs.sort((a, b) => a.palier - b.palier || (a.niveau || 1) - (b.niveau || 1));
 
