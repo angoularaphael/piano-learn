@@ -4,7 +4,7 @@
 // La liste et la version sont regenerees par tools/precache.py.
 
 // PRECACHE-START
-const VERSION = 'pl-app-a35a353f44';
+const VERSION = 'pl-app-05d3837360';
 const PRECACHE = [
   './',
   'css/fonts.css',

@@ -2,7 +2,7 @@
 # Conçu et développé par Eddy Etame et Raphaël Angoula — designed and built by Eddy Etame and Raphaël Angoula
 # Une réalisation de l'agence EAM — brought to you by EAM Agency : https://eam-agency.vercel.app
 
-# Site prive. La lecture reste permise expres : un moteur doit pouvoir lire le « noindex »
-# pour retirer le site de ses resultats. Avec Disallow, une page deja connue y resterait.
 User-agent: *
 Allow: /
+
+Sitemap: https://piano-learn-rho.vercel.app/sitemap.xml
