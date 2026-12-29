@@ -39,6 +39,114 @@ export const MORCEAUX = [
     texte: 'Axel F, version Crazy Frog, en ré mineur à 138 BPM. Le riff : ré... fa, ré ré sol ré do. Puis ré... la, ré ré si bémol la fa. Et la fin qui monte au ré aigu.',
     demo: axelFDemo(),
   },
+  {
+    id: 'someone-like-you',
+    titre: 'Someone Like You',
+    auteur: 'Adele',
+    palier: 6,
+    type: 'actuel',
+    libre: true,
+    lecon: null,
+    tempo: 68,
+    texte: 'Someone Like You, en la majeur. Le riff d\'arpèges d\'Adele, puis le refrain « Never mind, I\'ll find someone like you ». Main droite, en douceur.',
+    demo: someoneLikeYouDemo(),
+  },
+  {
+    id: 'all-of-me',
+    titre: 'All of Me',
+    auteur: 'John Legend',
+    palier: 7,
+    type: 'actuel',
+    libre: true,
+    lecon: null,
+    tempo: 63,
+    texte: 'All of Me, le refrain de John Legend. « Cause all of me loves all of you ». Piano-ballade lente, prends ton temps sur chaque note.',
+    demo: allOfMeDemo(),
+  },
+  {
+    id: 'perfect-ed-sheeran',
+    titre: 'Perfect',
+    auteur: 'Ed Sheeran',
+    palier: 6,
+    type: 'actuel',
+    libre: true,
+    lecon: null,
+    tempo: 95,
+    texte: 'Perfect, en sol majeur. La valse d\'Ed Sheeran, trois temps par mesure : « I found a love for me ». Compte un-deux-trois.',
+    demo: perfectDemo(),
+  },
+  {
+    id: 'thinking-out-loud',
+    titre: 'Thinking Out Loud',
+    auteur: 'Ed Sheeran',
+    palier: 6,
+    type: 'actuel',
+    libre: true,
+    lecon: null,
+    tempo: 79,
+    texte: 'Thinking Out Loud, en ré majeur. La ballade d\'Ed Sheeran, groovy et lente. « When your legs don\'t work like they used to before ».',
+    demo: thinkingOutLoudDemo(),
+  },
+  {
+    id: 'believer',
+    titre: 'Believer',
+    auteur: 'Imagine Dragons',
+    palier: 5,
+    type: 'actuel',
+    libre: true,
+    lecon: null,
+    tempo: 125,
+    texte: 'Believer, en si mineur. Le refrain qui tape : « Pain ! You made me a, you made me a believer ». Main droite, bien marquée.',
+    demo: believerDemo(),
+  },
+  {
+    id: 'if-i-aint-got-you',
+    titre: 'If I Ain\'t Got You',
+    auteur: 'Alicia Keys',
+    palier: 7,
+    type: 'actuel',
+    libre: true,
+    lecon: null,
+    tempo: 72,
+    texte: 'If I Ain\'t Got You, en mi bémol majeur. La ballade soul d\'Alicia Keys. Le refrain « Some people want it all »… toute la mélodie.',
+    demo: ifIAintGotYouDemo(),
+  },
+  {
+    id: 'demons',
+    titre: 'Demons',
+    auteur: 'Imagine Dragons',
+    palier: 5,
+    type: 'actuel',
+    libre: true,
+    lecon: null,
+    tempo: 90,
+    texte: 'Demons, en do majeur. Le refrain « When you feel my heat, look into my eyes ». Lent et posé, main droite.',
+    demo: demonsDemo(),
+  },
+  {
+    id: 'photograph',
+    titre: 'Photograph',
+    auteur: 'Ed Sheeran',
+    palier: 6,
+    type: 'actuel',
+    libre: true,
+    lecon: null,
+    tempo: 108,
+    texte: 'Photograph, en mi majeur. La ballade d\'Ed Sheeran, le refrain « Loving can hurt, loving can hurt sometimes ». Main droite.',
+    demo: photographDemo(),
+  },
+  {
+    id: 'hello-adele',
+    titre: 'Hello',
+    auteur: 'Adele',
+    palier: 7,
+    type: 'actuel',
+    libre: true,
+    lecon: null,
+    tempo: 79,
+    texte: 'Hello, en fa mineur. Le refrain qui monte d\'Adele : « Hello from the other side ». Chante dans ta tête en jouant.',
+    demo: helloAdeleDemo(),
+  },
   { id: 'clair-de-lune', titre: 'Au clair de la lune', auteur: 'Traditionnel', palier: 1, type: 'classique', lecon: '1-7' },
   { id: 'ah-vous-dirai-je', titre: 'Ah ! vous dirai-je, maman', auteur: 'Traditionnel', palier: 2, type: 'classique', lecon: '2-3' },
   { id: 'frere-jacques', titre: 'Frère Jacques', auteur: 'Traditionnel', palier: 2, type: 'classique', lecon: '2-6' },
@@ -163,4 +271,203 @@ function axelFDemo() {
   // Reprise une octave plus haut, comme le synthe dans la version Crazy Frog
   const haut = riff.map(([m, d]) => [m + 12, d]);
   return [...riff, ...riff, ...haut, ...riff];
+}
+
+// La majeur. Arpeges du riff mythique puis la melodie du refrain.
+function someoneLikeYouDemo() {
+  const arp = (bass, top1, top2) => [
+    [bass, 0.5], [top1, 0.5], [top2, 0.5], [top1, 0.5],
+    [bass, 0.5], [top1, 0.5], [top2, 0.5], [top1, 0.5],
+  ];
+  // A - C#m/G# - F#m - F#m/E... simplifie : A, G#m, F#m, E
+  const riff = [
+    ...arp(69, 73, 76),
+    ...arp(68, 73, 76),
+    ...arp(66, 73, 78),
+    ...arp(64, 73, 76),
+  ];
+  // "Never mind I'll find someone like you"
+  const refrain = [
+    [73, 0.5], [73, 0.5], [71, 0.5], [69, 0.5],
+    [76, 0.5], [76, 0.5], [74, 0.5], [73, 0.5],
+    [71, 0.5], [69, 2],
+    [73, 0.5], [73, 0.5], [71, 0.5], [69, 0.5],
+    [76, 0.5], [76, 0.5], [74, 0.5], [73, 0.5],
+    [71, 0.5], [69, 2],
+  ];
+  return [...riff, ...riff, ...refrain, ...riff];
+}
+
+// La bemol majeur (simplifie en sol). Couplet puis refrain.
+function allOfMeDemo() {
+  // "What would I do without your smart mouth"
+  const couplet = [
+    [67, 0.5], [67, 0.5], [67, 0.5], [67, 0.5], [67, 0.5], [67, 0.5], [69, 0.5], [71, 1],
+    [71, 0.5], [71, 0.5], [71, 0.5], [71, 0.5], [71, 0.5], [71, 0.5], [69, 0.5], [67, 1],
+    [66, 0.5], [66, 0.5], [66, 0.5], [66, 0.5], [66, 0.5], [67, 0.5], [69, 0.5], [67, 1],
+    [67, 0.5], [67, 0.5], [67, 0.5], [67, 0.5], [67, 0.5], [67, 0.5], [66, 1.5],
+  ];
+  // "Cause all of me loves all of you"
+  const refrain = [
+    [75, 0.5], [77, 0.5], [75, 1], [74, 0.5], [72, 0.5], [74, 1],
+    [75, 0.5], [77, 0.5], [75, 1], [74, 0.5], [72, 0.5], [70, 1],
+    [70, 0.5], [72, 0.5], [74, 0.5], [75, 0.5], [74, 1], [72, 1],
+    [70, 0.5], [67, 0.5], [67, 2],
+    // "Love your curves and all your edges"
+    [75, 0.5], [77, 0.5], [75, 1], [74, 0.5], [72, 0.5], [74, 1],
+    [75, 0.5], [77, 0.5], [75, 1], [74, 0.5], [72, 0.5], [70, 1],
+    [70, 0.5], [72, 0.5], [74, 0.5], [75, 0.5], [74, 1], [72, 0.5], [70, 0.5],
+    [67, 3],
+  ];
+  return [...couplet, ...refrain];
+}
+
+// Sol majeur, 3/4 (valse).
+function perfectDemo() {
+  // "I found a love, for me"
+  const couplet = [
+    [67, 1], [67, 1], [71, 1],
+    [74, 1], [71, 1], [67, 1],
+    [67, 1], [71, 1], [74, 1],
+    [76, 2], [74, 1],
+    [67, 1], [67, 1], [71, 1],
+    [74, 1], [71, 1], [67, 1],
+    [69, 1], [67, 1], [66, 1],
+    [67, 3],
+  ];
+  // "Baby I'm dancing in the dark"
+  const refrain = [
+    [71, 0.5], [71, 0.5], [74, 1], [74, 1],
+    [74, 0.5], [72, 0.5], [71, 0.5], [67, 0.5], [67, 1],
+    [67, 0.5], [67, 0.5], [71, 1], [74, 1],
+    [74, 0.5], [72, 0.5], [71, 0.5], [67, 0.5], [67, 1],
+    [71, 0.5], [71, 0.5], [74, 1], [76, 1],
+    [76, 0.5], [74, 0.5], [71, 0.5], [67, 0.5], [67, 1],
+    [67, 0.5], [67, 0.5], [71, 1], [74, 1],
+    [74, 0.5], [72, 0.5], [71, 0.5], [69, 0.5], [67, 2],
+  ];
+  return [...couplet, ...refrain];
+}
+
+// Re majeur, groove lent.
+function thinkingOutLoudDemo() {
+  // "When your legs don't work like they used to before"
+  const couplet = [
+    [66, 0.5], [66, 0.5], [69, 0.5], [71, 0.5], [71, 1],
+    [71, 0.5], [69, 0.5], [71, 0.5], [73, 0.5], [71, 1],
+    [66, 0.5], [66, 0.5], [69, 0.5], [71, 0.5], [71, 1],
+    [71, 0.5], [69, 0.5], [71, 0.5], [73, 0.5], [71, 1],
+  ];
+  // "So honey now take me into your loving arms"
+  const refrain = [
+    [69, 0.5], [71, 0.5], [73, 1], [74, 0.5], [73, 0.5], [71, 1],
+    [69, 0.5], [71, 0.5], [73, 1], [74, 0.5], [73, 0.5], [69, 1],
+    [73, 0.5], [73, 0.5], [74, 1], [76, 0.5], [74, 0.5], [73, 1],
+    [71, 0.5], [69, 0.5], [66, 2],
+  ];
+  return [...couplet, ...refrain];
+}
+
+// Si mineur, rythme marque.
+function believerDemo() {
+  // "Pain ! You made me a, you made me a believer"
+  const refrain = [
+    [71, 1], [71, 0.5], [69, 0.5], [66, 0.5], [71, 0.5], [71, 1],
+    [71, 0.5], [71, 0.5], [69, 0.5], [66, 0.5], [71, 0.5], [71, 1],
+    [71, 0.5], [71, 0.5], [69, 0.5], [66, 0.5], [71, 0.5], [73, 0.5], [71, 2],
+  ];
+  // Intro / couplet "First things first"
+  const couplet = [
+    [66, 0.5], [69, 0.5], [71, 0.5], [71, 0.5], [71, 0.5], [69, 0.5], [66, 0.5], [66, 0.5],
+    [66, 0.5], [69, 0.5], [71, 0.5], [71, 0.5], [71, 0.5], [69, 0.5], [66, 1],
+    [66, 0.5], [69, 0.5], [71, 0.5], [73, 0.5], [71, 0.5], [69, 0.5], [66, 0.5], [66, 0.5],
+    [66, 0.5], [69, 0.5], [71, 0.5], [69, 0.5], [66, 2],
+  ];
+  return [...couplet, ...refrain, ...refrain];
+}
+
+// Mi bemol majeur.
+function ifIAintGotYouDemo() {
+  // "Some people want it all"
+  const couplet = [
+    [75, 0.5], [75, 0.5], [75, 0.5], [75, 0.5], [77, 0.5], [75, 1],
+    [73, 0.5], [73, 0.5], [73, 0.5], [73, 0.5], [75, 0.5], [73, 1],
+    [72, 0.5], [72, 0.5], [72, 0.5], [75, 0.5], [73, 0.5], [72, 1],
+    [70, 0.5], [70, 0.5], [70, 0.5], [68, 0.5], [70, 1.5],
+  ];
+  // "Some people want it all, but I don't want nothing at all"
+  const refrain = [
+    [75, 0.5], [75, 0.5], [75, 0.5], [77, 0.5], [75, 1],
+    [73, 0.5], [73, 0.5], [73, 0.5], [75, 0.5], [73, 1],
+    [72, 0.5], [75, 0.5], [73, 0.5], [72, 0.5], [70, 1],
+    [70, 0.5], [68, 0.5], [67, 2],
+    // "If it ain't you baby"
+    [75, 0.5], [77, 0.5], [79, 1], [77, 0.5], [75, 0.5],
+    [73, 0.5], [75, 0.5], [73, 1], [72, 0.5], [70, 0.5],
+    [68, 0.5], [70, 0.5], [68, 0.5], [67, 0.5], [68, 2],
+  ];
+  return [...couplet, ...refrain];
+}
+
+// Do majeur.
+function demonsDemo() {
+  // "When you feel my heat, look into my eyes"
+  const couplet = [
+    [64, 0.5], [67, 0.5], [67, 0.5], [67, 0.5], [67, 0.5], [69, 0.5], [67, 1],
+    [64, 0.5], [67, 0.5], [67, 0.5], [67, 0.5], [67, 0.5], [65, 0.5], [64, 1],
+    [64, 0.5], [67, 0.5], [67, 0.5], [67, 0.5], [67, 0.5], [69, 0.5], [67, 1],
+    [67, 0.5], [65, 0.5], [64, 0.5], [62, 0.5], [60, 2],
+  ];
+  // "Don't get too close, it's dark inside"
+  const refrain = [
+    [67, 0.5], [67, 0.5], [67, 0.5], [67, 0.5], [69, 0.5], [67, 1],
+    [67, 0.5], [67, 0.5], [67, 0.5], [67, 0.5], [65, 0.5], [64, 1],
+    [67, 0.5], [67, 0.5], [67, 0.5], [67, 0.5], [69, 0.5], [71, 0.5], [72, 1],
+    [72, 0.5], [71, 0.5], [69, 0.5], [67, 0.5], [65, 2],
+  ];
+  return [...couplet, ...refrain];
+}
+
+// Mi majeur.
+function photographDemo() {
+  // "Loving can hurt, loving can hurt sometimes"
+  const refrain = [
+    [68, 0.5], [71, 0.5], [73, 0.5], [73, 1],
+    [71, 0.5], [68, 0.5], [68, 0.5], [71, 0.5], [73, 0.5], [73, 1],
+    [73, 0.5], [73, 0.5], [71, 0.5], [68, 0.5], [73, 0.5], [71, 1],
+    [71, 0.5], [68, 0.5], [68, 2],
+    // "But it's the only thing that makes us feel alive"
+    [68, 0.5], [71, 0.5], [73, 0.5], [73, 0.5], [73, 0.5], [71, 0.5], [68, 1],
+    [68, 0.5], [71, 0.5], [73, 0.5], [73, 0.5], [73, 0.5], [71, 0.5], [68, 0.5], [71, 0.5], [73, 1],
+    [73, 0.5], [71, 0.5], [68, 0.5], [68, 2],
+  ];
+  // "So you can keep me inside the pocket of your ripped jeans"
+  const pont = [
+    [73, 0.5], [73, 0.5], [71, 0.5], [68, 0.5], [68, 0.5], [68, 0.5], [71, 0.5], [73, 1],
+    [73, 0.5], [73, 0.5], [71, 0.5], [68, 0.5], [68, 0.5], [68, 0.5], [71, 0.5], [73, 0.5], [71, 1],
+    [71, 0.5], [68, 0.5], [68, 2],
+  ];
+  return [...refrain, ...pont];
+}
+
+// Fa mineur (en fa min : fa sol lab sib do reb mib).
+function helloAdeleDemo() {
+  // "Hello, it's me" - fa min
+  const intro = [
+    [65, 1], [65, 1], [68, 0.5], [70, 0.5], [68, 1],
+    [63, 0.5], [65, 0.5], [68, 1], [70, 1],
+    [65, 1], [65, 1], [68, 0.5], [70, 0.5], [68, 1],
+    [63, 0.5], [65, 0.5], [63, 1], [65, 2],
+  ];
+  // "Hello from the other side"
+  const refrain = [
+    [75, 0.5], [75, 0.5], [73, 1], [70, 0.5], [68, 0.5], [70, 1],
+    [68, 0.5], [68, 0.5], [70, 0.5], [68, 0.5], [65, 1], [65, 1],
+    [75, 0.5], [75, 0.5], [73, 1], [70, 0.5], [68, 0.5], [70, 1],
+    [73, 0.5], [73, 0.5], [70, 0.5], [68, 0.5], [68, 1], [65, 1],
+    // "I must have called a thousand times"
+    [75, 0.5], [77, 0.5], [75, 1], [73, 0.5], [70, 0.5], [68, 1],
+    [73, 0.5], [73, 0.5], [70, 0.5], [68, 0.5], [68, 1], [65, 2],
+  ];
+  return [...intro, ...refrain];
 }
