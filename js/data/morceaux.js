@@ -96,7 +96,7 @@ export const MORCEAUX = [
     libre: true,
     lecon: null,
     tempo: 125,
-    texte: 'Believer, en si mineur. Le refrain qui tape : « Pain ! You made me a, you made me a believer ». Main droite, bien marquée.',
+    texte: 'Believer, en la mineur. Le refrain qui tape : « Pain ! You made me a, you made me a believer ». Le « Pain ! » saute haut, accroche-toi.',
     demo: believerDemo(),
   },
   {
@@ -384,23 +384,26 @@ function thinkingOutLoudDemo() {
   return [...couplet, ...refrain];
 }
 
-// Si mineur, rythme marque.
 function believerDemo() {
-  // Si mineur (si do# re mi fa# sol la). Refrain "Pain! You made me a believer".
-  const refrain = [
-    [71, 1],                                      // Pain !
-    [69, 0.5], [69, 0.5], [69, 0.5], [71, 0.5],   // you made me a
-    [74, 0.5], [73, 0.5], [71, 1],                // be-lie-ver
-    [71, 0.5], [69, 0.5], [71, 1],                // be-lie-ver
-    [71, 1],                                      // Pain !
-    [69, 0.5], [69, 0.5], [69, 0.5], [71, 0.5],   // you break me down, you build me up
-    [74, 0.5], [73, 0.5], [71, 1],                // be-lie-ver
-    [71, 0.5], [69, 0.5], [71, 1],                // be-lie-ver
-  ];
+  // La mineur (transcription noobnotes "key of A", notes reelles).
   // Couplet "First things first, I'ma say all the words inside my head"
   const couplet = [
-    [66, 0.5], [66, 0.5], [66, 0.5], [69, 0.5], [66, 0.5], [66, 0.5], [66, 1],
-    [66, 0.5], [69, 0.5], [71, 0.5], [71, 0.5], [69, 0.5], [66, 0.5], [66, 1],
+    [69, 0.5], [77, 0.5], [74, 1],                                                      // First things first
+    [74, 0.5], [72, 0.5], [74, 0.5], [74, 0.5], [76, 0.5], [74, 0.5], [72, 0.5], [69, 0.5], [67, 0.5], [69, 0.5],
+    [76, 0.5], [74, 0.5], [74, 0.5], [72, 0.5], [74, 1],
+    [74, 0.5], [76, 0.5], [74, 0.5], [72, 0.5], [69, 0.5], [67, 0.5], [69, 0.5],
+    [72, 1], [69, 1],                                                                   // Oh ooh
+    [76, 0.5], [74, 0.5], [72, 0.5], [69, 0.5], [67, 0.5], [69, 0.5],
+    [72, 1], [68, 1],                                                                   // Oh ooh
+  ];
+  // Refrain "Pain! You made me a, you made me a believer, believer"
+  const refrain = [
+    [81, 2],                                                                            // Pain !
+    [76, 0.5], [84, 0.5], [84, 0.5], [83, 0.5], [69, 0.5], [84, 0.5], [84, 0.5], [83, 0.5], // you made me a, you made me a
+    [81, 0.5], [81, 0.5], [84, 0.5], [84, 0.5], [83, 0.5], [80, 1.5],                   // be-lie-ver, be-lie-ver
+    [81, 2],                                                                            // Pain !
+    [76, 0.5], [84, 0.5], [84, 0.5], [83, 0.5], [81, 0.5], [84, 0.5], [84, 0.5], [83, 0.5],
+    [81, 0.5], [81, 0.5], [84, 0.5], [84, 0.5], [83, 0.5], [80, 1.5],
   ];
   return [...couplet, ...refrain, ...refrain];
 }
