@@ -159,6 +159,18 @@ export const MORCEAUX = [
     texte: 'Hello, en fa mineur. Le refrain qui monte d\'Adele : « Hello from the other side ». Chante dans ta tête en jouant.',
     demo: helloAdeleDemo(),
   },
+  {
+    id: 'your-song',
+    titre: 'Your Song',
+    auteur: 'Elton John',
+    palier: 6,
+    type: 'actuel',
+    libre: true,
+    lecon: null,
+    tempo: 62,
+    texte: 'Your Song d\'Elton John, en mi bémol majeur. La grande ballade au piano, posée et chaleureuse. Main droite.',
+    demo: yourSongDemo(),
+  },
   { id: 'clair-de-lune', titre: 'Au clair de la lune', auteur: 'Traditionnel', palier: 1, type: 'classique', lecon: '1-7' },
   { id: 'ah-vous-dirai-je', titre: 'Ah ! vous dirai-je, maman', auteur: 'Traditionnel', palier: 2, type: 'classique', lecon: '2-3' },
   { id: 'frere-jacques', titre: 'Frère Jacques', auteur: 'Traditionnel', palier: 2, type: 'classique', lecon: '2-6' },
@@ -225,6 +237,13 @@ function industryBabyDemo() {
     ...couplet,
     ...industry,
     ...baby, ...baby,
+  ];
+}
+
+// Mi bemol majeur. Melodie reelle (noobnotes).
+function yourSongDemo() {
+  return [
+    [67, 1], [65, 1], [67, 0.5], [65, 0.5], [67, 1], [67, 0.5], [67, 1], [65, 1], [65, 0.5], [70, 0.5], [65, 0.25], [67, 0.25], [65, 1], [63, 1], [63, 1], [63, 1], [62, 1], [63, 1], [63, 1], [60, 1], [63, 0.25], [67, 0.25], [63, 0.25], [65, 0.5], [63, 1], [63, 1], [63, 1], [67, 1], [63, 1], [65, 0.5], [63, 1], [65, 1], [67, 1], [70, 1], [72, 1], [65, 0.5], [63, 1], [63, 1], [63, 1], [67, 1], [70, 1], [72, 1], [65, 0.25], [63, 0.25], [65, 1], [63, 1], [63, 1], [63, 1], [65, 1], [67, 1], [70, 1], [67, 1], [70, 1], [72, 0.25], [67, 0.25], [65, 0.25], [63, 1], [63, 1], [67, 1], [63, 1], [65, 0.5], [63, 1], [67, 1], [70, 1], [67, 1], [72, 0.5], [70, 0.5], [65, 0.5], [63, 0.5], [65, 1], [60, 1], [63, 1], [60, 1], [67, 0.25], [65, 0.25], [63, 1], [70, 1], [72, 1], [70, 1], [72, 1], [75, 1], [70, 1], [72, 1], [70, 1], [72, 1], [75, 1], [72, 1], [70, 1], [72, 1], [75, 1], [70, 1], [72, 1], [72, 1], [70, 0.25], [67, 0.25], [63, 0.25], [65, 1], [60, 1], [60, 1], [67, 0.5], [65, 0.5], [63, 1], [63, 1], [65, 1],
   ];
 }
 
