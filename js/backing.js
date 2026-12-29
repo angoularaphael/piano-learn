@@ -4,23 +4,6 @@ import { getContext } from './audio.js';
 import { frequency } from './notes.js';
 
 const SPECS = {
-  // Tempo morceaux = 75 : un temps ici = deux noires a 150. Batterie et basses en D#m / G#m / A#.
-  'industry-baby': {
-    bar: 2,
-    kick: [0, 0.5, 1, 1.5],
-    snare: [0.5, 1.5],
-    hat: [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75],
-    bass: [
-      { t: 0, midi: 39, d: 1 },
-      { t: 1, midi: 44, d: 0.5 },
-      { t: 1.5, midi: 46, d: 0.5 },
-    ],
-    stab: [
-      { t: 0, notes: [56, 59, 63], d: 1 },
-      { t: 1, notes: [58, 62, 65], d: 0.5 },
-      { t: 1.5, notes: [51, 54, 58], d: 0.5 },
-    ],
-  },
   // La mineur, oom-pah de la version jouable.
   'rush-e': {
     bar: 4,
