@@ -8,7 +8,6 @@ import {
 import { PALIERS, palierStatus, isUnlocked, lessonUnlocked, currentPalier, nextLesson, findLesson } from './data/paliers.js';
 import { parseScore, beatsPerBar } from './score.js';
 import { SONGS, songOpen } from './data/library.js';
-import { ARTISTES } from './data/artistes.js';
 import { BADGES } from './data/badges.js';
 import { instrumentAt, unlocksOf, STAGES } from './instrument.js';
 import { playGate, pageTransition, observeReveals, countUp } from './fx.js';
@@ -919,8 +918,7 @@ function songCard(s, i, cur) {
 
 function pageMorceaux() {
   const cur = currentPalier(getState());
-  const free = SONGS.filter((s) => s.libre && !s.style);
-  const styles = SONGS.filter((s) => s.style);
+  const free = SONGS.filter((s) => s.libre);
   const groups = PALIERS.map((p) => ({ p, list: SONGS.filter((s) => s.palier === p.id && !s.libre) })).filter((g) => g.list.length);
   let i = 0;
   app.innerHTML = `
@@ -933,17 +931,6 @@ function pageMorceaux() {
       <section class="song-group">
         <h2 class="group-title" data-reveal><span>${t('Libres')}</span>${fr(t('Pour le plaisir, dès maintenant'))}</h2>
         <div class="grid">${free.map((s) => songCard(s, i++, cur)).join('')}</div>
-      </section>` : ''}
-    ${styles.length ? `
-      <section class="song-group">
-        <h2 class="group-title" data-reveal><span>${t('Artistes')}</span>${fr(t('Dans le style de tes artistes préférés'))}</h2>
-        <p class="hint" data-reveal>${fr(t('Des morceaux écrits pour le site, à deux mains, dans l’esprit de chaque artiste. Tous ouverts.'))}</p>
-        <div class="grid">${styles.map((s) => songCard(s, i++, cur)).join('')}</div>
-        <div class="card artist-list" data-reveal>
-          <h3>${t('Leurs vraies chansons à travailler')}</h3>
-          <p class="hint">${fr(t('Celles qui rendent bien au piano. Prends la partition, version facile pour commencer.'))}</p>
-          <ul>${ARTISTES.map((x) => `<li><strong>${esc(x.nom)}</strong><span>${x.chansons.map(esc).join(' · ')}</span></li>`).join('')}</ul>
-        </div>
       </section>` : ''}
     ${groups.map(({ p, list }) => `
       <section class="song-group">

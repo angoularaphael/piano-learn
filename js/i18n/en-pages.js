@@ -144,11 +144,6 @@ export const EN_PAGES = {
 
   // ---------- Morceaux ----------
   'Bibliothèque': 'Library',
-  'Artistes': 'Artists',
-  'Dans le style de tes artistes préférés': 'In the style of your favourite artists',
-  'Des morceaux écrits pour le site, à deux mains, dans l’esprit de chaque artiste. Tous ouverts.': 'Pieces written for this site, for both hands, in the spirit of each artist. All open.',
-  'Leurs vraies chansons à travailler': 'Their real songs to learn next',
-  'Celles qui rendent bien au piano. Prends la partition, version facile pour commencer.': 'The ones that sound good on the piano. Get the sheet music, the easy version to start with.',
   'Les <span class="pencil-word">morceaux</span>': 'The <span class="pencil-word">songs</span>',
   '{n} morceaux, du plus simple au plus beau. Les notes descendent vers les touches : écoute-les, puis joue-les à ton rythme.': '{n} songs, from the simplest to the most beautiful. The notes fall toward the keys: listen first, then play them at your own pace.',
   'Les morceaux, du plus simple au plus beau. Les notes descendent vers les touches : écoute-les, puis joue-les à ton rythme.': 'Songs from the simplest to the most beautiful. The notes fall toward the keys: listen first, then play them at your own pace.',

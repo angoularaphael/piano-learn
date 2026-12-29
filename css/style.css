@@ -644,10 +644,6 @@ kbd { font-family: var(--sans); font-size: .78em; font-weight: 700; padding: .08
 .group-title { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; font-size: clamp(1.3rem, 2.6vw, 1.8rem); border-bottom: 1px solid var(--ink); padding-bottom: .5rem; }
 .group-title span { font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red-deep); }
 .group-title em { font-family: var(--sans); font-style: normal; font-size: .85rem; color: var(--muted); display: inline-flex; align-items: center; gap: .3rem; font-weight: 400; }
-.artist-list { margin-top: 1.4rem; }
-.artist-list ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: .9rem 1.6rem; }
-.artist-list li { display: grid; gap: .15rem; }
-.artist-list li span { color: var(--muted); font-size: .92rem; }
 .song { display: flex; flex-direction: column; gap: .4rem; min-height: 180px; overflow: hidden; text-decoration: none; color: inherit; outline: 1px solid var(--rule); outline-offset: -6px; }
 .song h3 { margin: 0; font-size: 1.35rem; font-weight: 500; line-height: 1.1; }
 /* L'incipit grave : la portee, la cle, les premieres notes du morceau */
