@@ -131,8 +131,8 @@ export const MORCEAUX = [
     type: 'actuel',
     libre: true,
     lecon: null,
-    tempo: 77,
-    texte: 'Enemy (Arcane), en si mineur. Le refrain « Oh, the misery, everybody wants to be my enemy ». Main droite.',
+    tempo: 154,
+    texte: 'Enemy (Arcane), en si mineur, à 154 BPM. Le refrain « Oh, the misery, everybody wants to be my enemy ». Main droite.',
     demo: enemyDemo(),
   },
   {
