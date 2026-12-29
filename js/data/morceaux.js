@@ -124,6 +124,18 @@ export const MORCEAUX = [
     demo: demonsDemo(),
   },
   {
+    id: 'enemy',
+    titre: 'Enemy',
+    auteur: 'Imagine Dragons, JID',
+    palier: 5,
+    type: 'actuel',
+    libre: true,
+    lecon: null,
+    tempo: 77,
+    texte: 'Enemy (Arcane), en si mineur. Le refrain « Oh, the misery, everybody wants to be my enemy ». Main droite.',
+    demo: enemyDemo(),
+  },
+  {
     id: 'photograph',
     titre: 'Photograph',
     auteur: 'Ed Sheeran',
@@ -391,6 +403,26 @@ function believerDemo() {
     [66, 0.5], [69, 0.5], [71, 0.5], [71, 0.5], [69, 0.5], [66, 0.5], [66, 1],
   ];
   return [...couplet, ...refrain, ...refrain];
+}
+
+// Si mineur (si do# re mi fa# sol la). Refrain "Oh, the misery, everybody wants to be my enemy".
+function enemyDemo() {
+  const hook = [
+    [74, 1],                                        // Oh,
+    [74, 0.5], [73, 0.5], [71, 1],                  // the mi-se-ry
+    [71, 0.5], [71, 0.5], [71, 0.5], [71, 0.5],     // ev-ery-bo-dy
+    [73, 0.5], [74, 0.5], [73, 0.5], [71, 0.5],     // wants to be my
+    [69, 0.5], [71, 0.5], [66, 1],                  // e-ne-my
+  ];
+  const hook2 = [
+    [74, 1],                                        // Spare
+    [74, 0.5], [73, 0.5], [71, 1],                  // the sym-pa-thy
+    [71, 0.5], [71, 0.5], [71, 0.5], [71, 0.5],     // ev-ery-bo-dy
+    [73, 0.5], [74, 0.5], [73, 0.5], [71, 0.5],     // wants to be my
+    [69, 0.5], [71, 0.5], [69, 0.5], [66, 0.5],     // e-ne-my-y-y-y
+    [66, 2],
+  ];
+  return [...hook, ...hook2];
 }
 
 // Mi bemol majeur.
