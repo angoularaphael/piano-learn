@@ -35,8 +35,8 @@ export const MORCEAUX = [
     type: 'actuel',
     libre: true,
     lecon: null,
-    tempo: 138,
-    texte: 'Axel F, version Crazy Frog, en ré mineur à 138 BPM. Le riff : ré... fa, ré ré sol ré do. Puis ré... la, ré ré si bémol la fa. Et la fin qui monte au ré aigu.',
+    tempo: 128,
+    texte: 'Axel F, version Crazy Frog, en ré mineur à 128 BPM. Le riff : ré... fa, ré ré sol ré do. Puis ré... la, ré ré si bémol la fa. Et la fin qui monte au ré aigu.',
     demo: axelFDemo(),
   },
   {
@@ -131,8 +131,8 @@ export const MORCEAUX = [
     type: 'actuel',
     libre: true,
     lecon: null,
-    tempo: 154,
-    texte: 'Enemy (Arcane), en si mineur, à 154 BPM. Le refrain « Oh, the misery, everybody wants to be my enemy ». Main droite.',
+    tempo: 170,
+    texte: 'Enemy (Arcane), en si mineur, bien enlevé à 170 BPM. Le refrain « Oh, the misery, everybody wants to be my enemy ». Main droite.',
     demo: enemyDemo(),
   },
   {
@@ -171,9 +171,6 @@ export const MORCEAUX = [
 
 // D# mineur, 150 BPM. Riff + refrains + couplet Jack + outro.
 function industryBabyDemo() {
-  const riff = (n) => [
-    [n, 0.75], [n, 0.25], [n, 0.5], [n, 0.25], [n, 0.5], [n, 0.75],
-  ];
   const baby = [
     [70, 0.25], [68, 0.25], [70, 0.5], [66, 1],
     [70, 0.25], [68, 0.25], [70, 0.5], [66, 1],
@@ -222,15 +219,12 @@ function industryBabyDemo() {
     [63, 0.5], [61, 0.25], [63, 0.5], [63, 0.25], [61, 0.25], [63, 0.5],
   ];
   return [
-    ...riff(63), ...riff(70), ...riff(75), [75, 2],
-    ...riff(63), ...riff(70), ...riff(75), [75, 1],
     ...baby, ...baby,
     ...industry,
     ...baby, ...baby,
     ...couplet,
     ...industry,
     ...baby, ...baby,
-    ...riff(63), ...riff(70), ...riff(75), [75, 2],
   ];
 }
 
