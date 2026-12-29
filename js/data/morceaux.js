@@ -260,13 +260,17 @@ function rushEDemo() {
 }
 
 function axelFDemo() {
-  // Re mineur. Noires = 1 temps. Le riff tient sur trois mesures, puis une note longue.
-  const D = 62, F = 65, G = 67, C = 60, A = 69, Bb = 70, D5 = 74, A3 = 57, E = 64;
+  // Re mineur (gamme : re mi fa sol la sib do), pour coller au backing. Noire = 1 temps.
+  const D = 62, D5 = 74, F = 65, G = 67, A = 69, Bb = 70, C = 60, A3 = 57;
   const riff = [
-    [D, 1], [F, 0.75], [D, 0.5], [D, 0.25], [G, 0.5], [D, 0.5], [C, 0.5],
-    [D, 1], [A, 0.75], [D, 0.5], [D, 0.25], [Bb, 0.5], [A, 0.5], [F, 0.5],
-    [D, 0.5], [A, 0.5], [D5, 0.5], [D, 0.25], [C, 0.5], [C, 0.25], [A3, 0.5], [E, 0.5],
-    [D, 2.5],
+    // Phrase 1 : re ... fa re, re sol re do   (= F Ab F, F Bb F Eb de l'original)
+    [D, 1], [F, 0.5], [D, 0.5], [D, 0.5], [G, 0.5], [D, 0.5], [C, 0.5],
+    // Phrase 2 : re ... la re, re sib la fa    (= F C F, F Db C Ab)
+    [D, 1], [A, 0.5], [D, 0.5], [D, 0.5], [Bb, 0.5], [A, 0.5], [F, 0.5],
+    // Phrase 3 : re re(aigu) re do, re do la re
+    [D, 0.5], [D5, 0.5], [D, 0.5], [C, 0.5], [D, 0.5], [C, 0.5], [A3, 0.5], [D, 0.5],
+    // Phrase 4 : re tenu
+    [D, 2],
   ];
   // Reprise une octave plus haut, comme le synthe dans la version Crazy Frog
   const haut = riff.map(([m, d]) => [m + 12, d]);
